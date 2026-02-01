@@ -1,65 +1,138 @@
-import Image from "next/image";
+'use client';
+
+import { useState, ChangeEvent, FormEvent } from 'react';
 
 export default function Home() {
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState<'success' | 'error' | 'loading' | ''>('');
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email) {
+      setMessage('✗ Email field is required');
+      setMessageType('error');
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      setMessage('✗ Please enter a valid email address');
+      setMessageType('error');
+      return;
+    }
+    setMessage('⏳ Registering your email...');
+    setMessageType('loading');
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (response.ok) {
+        setMessage('✓ Email registered successfully! Check your inbox.');
+        setMessageType('success');
+        setEmail('');
+      } else {
+        setMessage('Failed to register email. Please try again.');
+        setMessageType('error');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      setMessage('An error occurred. Please try again later.');
+      setMessageType('error');
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <section className="hero">
+        <div className="container">
+          <div className="hero-wrapper">
+            <div className="hero-content">
+              <h1 className="hero-title">Stop the Repetitive Work. Start Driving Strategy. The Agentic AI Platform that Transforms Your PMM Role.</h1>
+              <p className="hero-subtitle">Automatically offload the manual, tactical work—from competitive monitoring to first-draft content—so you can focus on market orchestration and high-impact revenue growth.</p>
+              <div className="hero-buttons">
+                <form className="email-form" onSubmit={handleSubmit} noValidate>
+                  <div className="email-input-wrapper">
+                    <input type="email" placeholder="Enter your email" className="email-input" value={email} onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} />
+                    <button type="submit" className="btn btn-primary btn-large">Claim Your Strategic Capacity!</button>
+                  </div>
+                  {message && <p className={`form-message ${messageType}`}>{message}</p>}
+                </form>
+              </div>
+            </div>
+            <div className="hero-image">
+              <div className="placeholder-image">
+                <img src="/img/img1.png" alt="AI Platform" className="hero-img" />
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="pmm-burden">
+        <div className="container">
+          <h2 className="section-title">The PMM Burden: More Tasks, Less Strategy.</h2>
+          <p className="section-subtitle">Your role has expanded, but your day hasn't. You're stuck in the tactical tasks—managing data, drafting repetitive content, and battling burnout—instead of defining the market and proving your value.</p>
+          <div className="burden-grid">
+            <div className="burden-card">
+              <div className="burden-icon">📊</div>
+              <h3>The 80/20 Rule is Broken</h3>
+              <p>You spend 80% of your time on tactical, low-impact tasks. The remaining 20% on strategic initiatives that drive growth. It's backwards.</p>
+            </div>
+            <div className="burden-card">
+              <div className="burden-icon">🎯</div>
+              <h3>Data is Trapped</h3>
+              <p>Siloed across tools and scattered across spreadsheets. No unified view. No actionable insights. You can't act on what you don't see.</p>
+            </div>
+            <div className="burden-card">
+              <div className="burden-icon">💡</div>
+              <h3>Your Value is Invisible</h3>
+              <p>You're drowning in execution but rarely have time to synthesize insights and present them to leadership. Your impact becomes impossible to measure or communicate.</p>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="strategic-value">
+        <div className="container">
+          <h2 className="section-title">From Tactical Executor to Strategic Value Contributor.</h2>
+          <div className="value-grid">
+            <div className="value-card">
+              <div className="value-icon">✨</div>
+              <h3>Strategic Empowerment</h3>
+              <p>Automate the heavy lifting. Offload the repetitive tasks our AI agents handle effortlessly. Our AI automatically handles competitive intelligence, messaging synthesis, and content orchestration—freeing you to focus on high-impact strategic work.</p>
+            </div>
+            <div className="value-card">
+              <div className="value-icon">📈</div>
+              <h3>Data-Driven Value</h3>
+              <p>Unified, actionable insights. Aggregate competitor intelligence, market data, sales feedback, and GTM effectiveness. Get the insights hidden in your data. Become the strategic advisor your company needs.</p>
+            </div>
+            <div className="value-card">
+              <div className="value-icon">🚀</div>
+              <h3>Accelerated GTM</h3>
+              <p>Speed up time-to-market by 30%. AI-powered content generation, market positioning, message testing, automated launch strategies, and more. Execute better, faster, and with more confidence.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="strategic-mandate">
+        <div className="container">
+          <h2 className="section-title">Your Strategic Mandate Starts Now.</h2>
+          <p className="mandate-subtitle">The industry is evolving. Stop selling tactical skill sets. Reposition as the Agentic AI partner designed not just to automate, but to elevate you to the strategic partner your company needs.</p>
+          <div className="mandate-form-container">
+            <form className="email-form mandate-email-form" onSubmit={handleSubmit} noValidate>
+              <div className="email-input-wrapper">
+                <input type="email" placeholder="Enter your email" className="email-input" value={email} onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} />
+                <button type="submit" className="btn btn-primary btn-large">Reclaim Your Strategic Focus</button>
+              </div>
+              {message && <p className={`form-message ${messageType}`}>{message}</p>}
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
