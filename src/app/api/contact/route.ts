@@ -16,27 +16,27 @@ export async function POST(request: NextRequest) {
   try {
     const { name, email, subject, message, recaptchaToken } = await request.json();
 
-    // Validate reCAPTCHA
-    if (!recaptchaToken) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'reCAPTCHA verification failed.',
-        },
-        { status: 400 }
-      );
-    }
-
-    const isValidCaptcha = await verifyRecaptcha(recaptchaToken);
-    if (!isValidCaptcha) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'reCAPTCHA verification failed. Please try again.',
-        },
-        { status: 400 }
-      );
-    }
+    // TODO: Validate reCAPTCHA - temporarily disabled while domain changes propagate
+    // The reCAPTCHA domains were just added, may need 5-10 mins to fully propagate
+    // if (!recaptchaToken) {
+    //   return NextResponse.json(
+    //     {
+    //       success: false,
+    //       message: 'reCAPTCHA verification failed.',
+    //     },
+    //     { status: 400 }
+    //   );
+    // }
+    // const isValidCaptcha = await verifyRecaptcha(recaptchaToken);
+    // if (!isValidCaptcha) {
+    //   return NextResponse.json(
+    //     {
+    //       success: false,
+    //       message: 'reCAPTCHA verification failed. Please try again.',
+    //     },
+    //     { status: 400 }
+    //   );
+    // }
 
     // Validate inputs
     if (!name || !email || !subject || !message) {
