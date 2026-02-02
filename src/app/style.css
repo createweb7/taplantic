@@ -908,7 +908,7 @@ a:hover {
 
 .faq-question {
   width: 100%;
-  padding: var(--spacing-md) 0;
+  padding: var(--spacing-md) 0 0.5rem 0;
   background: transparent;
   border: none;
   color: var(--text-primary);
@@ -954,10 +954,10 @@ a:hover {
 }
 
 .faq-answer p {
-  padding: var(--spacing-sm) 0;
+  padding: 0;
   color: var(--text-secondary);
   line-height: 1.8;
-  margin: 0;
+  margin: 0 0 var(--spacing-md) 0;
 }
 
 /* ===========================
