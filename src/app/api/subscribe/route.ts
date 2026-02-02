@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { NextRequest, NextResponse } from 'next/server';
+import { verifyRecaptcha } from '@/utils/recaptcha';
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,7 +14,29 @@ const transporter = nodemailer.createTransport({
 
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json();
+    const { email, recaptchaToken } = await request.json();
+
+    // Validate reCAPTCHA
+    if (!recaptchaToken) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'reCAPTCHA verification failed.',
+        },
+        { status: 400 }
+      );
+    }
+
+    const isValidCaptcha = await verifyRecaptcha(recaptchaToken);
+    if (!isValidCaptcha) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'reCAPTCHA verification failed. Please try again.',
+        },
+        { status: 400 }
+      );
+    }
 
     // Validate email
     if (!email || !emailRegex.test(email)) {
@@ -28,7 +51,7 @@ export async function POST(request: NextRequest) {
 
     // Send email notification to admin
     const mailOptions = {
-      from: process.env.EMAIL_USER,
+      from: process.env.EMAIL_FROM || 'enquiry@taplantic.com',
       to: process.env.NOTIFICATION_EMAIL || process.env.EMAIL_USER,
       subject: 'New Early Access Registration - Taplantic',
       html: `
@@ -41,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     // Send confirmation email to user
     const confirmationMailOptions = {
-      from: process.env.EMAIL_USER,
+      from: process.env.EMAIL_FROM || 'enquiry@taplantic.com',
       to: email,
       subject: 'Welcome to Taplantic - Early Access Registration',
       html: `

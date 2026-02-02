@@ -17,8 +17,8 @@ export default function Footer() {
           <h4>Product</h4>
           <ul>
             <li><Link href="/product">AI Agents</Link></li>
-            <li><Link href="/product">Roadmap</Link></li>
-            <li><Link href="/product">Pricing</Link></li>
+            <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/resources">Resources</Link></li>
             <li><Link href="/product">Integrations</Link></li>
           </ul>
         </div>
@@ -26,10 +26,10 @@ export default function Footer() {
         <div className="footer-column">
           <h4>Company</h4>
           <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#careers">Careers</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/careers">Careers</Link></li>
+            <li><Link href="/privacy">Privacy Policy</Link></li>
+            <li><Link href="/product">Roadmap</Link></li>
           </ul>
         </div>
 

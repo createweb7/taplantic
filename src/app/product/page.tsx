@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, ChangeEvent, FormEvent } from 'react';
+import { useRecaptcha } from '@/hooks/useRecaptcha';
 
 interface FAQItem {
   id: number;
@@ -13,6 +14,8 @@ export default function Product() {
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState<'success' | 'error' | 'loading' | ''>('');
   const [activeFAQ, setActiveFAQ] = useState<number | null>(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { executeRecaptcha } = useRecaptcha();
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -43,16 +46,19 @@ export default function Product() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
     if (!email) {
       setMessage('✗ Email field is required');
       setMessageType('error');
+      setIsSubmitting(false);
       return;
     }
 
     if (!emailRegex.test(email)) {
       setMessage('✗ Please enter a valid email address');
       setMessageType('error');
+      setIsSubmitting(false);
       return;
     }
 
@@ -60,12 +66,21 @@ export default function Product() {
     setMessageType('loading');
 
     try {
+      // Get reCAPTCHA token
+      const recaptchaToken = await executeRecaptcha('subscribe');
+      if (!recaptchaToken) {
+        setMessage('✗ reCAPTCHA verification failed. Please try again.');
+        setMessageType('error');
+        setIsSubmitting(false);
+        return;
+      }
+
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, recaptchaToken }),
       });
 
       if (response.ok) {
@@ -73,13 +88,16 @@ export default function Product() {
         setMessageType('success');
         setEmail('');
       } else {
-        setMessage('Failed to register email. Please try again.');
+        const data = await response.json();
+        setMessage(data.message || 'Failed to register email. Please try again.');
         setMessageType('error');
       }
     } catch (error) {
       console.error('Error:', error);
       setMessage('An error occurred. Please try again later.');
       setMessageType('error');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 

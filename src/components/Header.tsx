@@ -36,12 +36,15 @@ export default function Header() {
           <Link href="/product" className={`nav-link ${isActive('/product') ? 'active' : ''}`}>
             Product
           </Link>
-          <a href="#" className="nav-link">
+          <Link href="/pricing" className={`nav-link ${isActive('/pricing') ? 'active' : ''}`}>
             Pricing
-          </a>
-          <a href="#" className="nav-link">
+          </Link>
+          <Link href="/resources" className={`nav-link ${isActive('/resources') ? 'active' : ''}`}>
             Resources
-          </a>
+          </Link>
+          <Link href="/contact" className={`nav-link ${isActive('/contact') ? 'active' : ''}`}>
+            Contact
+          </Link>
         </nav>
         <div className={`nav-actions ${mobileMenuOpen ? 'active' : ''}`} id="navActions">
           <Link href="/product" className="btn btn-secondary">
