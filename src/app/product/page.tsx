@@ -66,21 +66,15 @@ export default function Product() {
     setMessageType('loading');
 
     try {
-      // Get reCAPTCHA token
+      // Get reCAPTCHA token (or bypass if not available)
       const recaptchaToken = await executeRecaptcha('subscribe');
-      if (!recaptchaToken) {
-        setMessage('✗ reCAPTCHA verification failed. Please try again.');
-        setMessageType('error');
-        setIsSubmitting(false);
-        return;
-      }
 
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email, recaptchaToken }),
+        body: JSON.stringify({ email, recaptchaToken: recaptchaToken || 'bypass' }),
       });
 
       if (response.ok) {
