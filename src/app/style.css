@@ -1405,6 +1405,7 @@ a:hover {
 .coming-soon-content {
   text-align: center;
   max-width: 600px;
+  margin: 0 auto;
 }
 
 .coming-soon-icon {
