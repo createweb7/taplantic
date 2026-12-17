@@ -2,6 +2,7 @@
 
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { useRecaptcha } from '@/hooks/useRecaptcha';
+import { trackLead } from '@/lib/analytics';
 
 interface FAQItem {
   id: number;
@@ -78,6 +79,7 @@ export default function Product() {
       });
 
       if (response.ok) {
+        trackLead('product');
         setMessage('✓ Email registered successfully! Check your inbox.');
         setMessageType('success');
         setEmail('');

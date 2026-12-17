@@ -2,6 +2,7 @@
 
 import { useState, FormEvent, ChangeEvent } from 'react';
 import { useRecaptcha } from '@/hooks/useRecaptcha';
+import { trackLead } from '@/lib/analytics';
 
 interface FormData {
   name: string;
@@ -78,6 +79,8 @@ export default function Contact() {
       if (!response.ok) {
         throw new Error(result.message || 'Failed to send message');
       }
+
+      trackLead('contact');
 
       setMessageType('success');
       setMessage(result.message);

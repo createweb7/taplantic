@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, ChangeEvent, FormEvent } from 'react';
+import { trackLead } from '@/lib/analytics';
 
 export default function Home() {
   const [email, setEmail] = useState('');
@@ -30,6 +31,7 @@ export default function Home() {
         body: JSON.stringify({ email }),
       });
       if (response.ok) {
+        trackLead('home');
         setMessage('✓ Email registered successfully! Check your inbox.');
         setMessageType('success');
         setEmail('');
