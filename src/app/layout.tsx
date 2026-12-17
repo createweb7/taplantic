@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBD3KMBH" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9SZ9PWX" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
